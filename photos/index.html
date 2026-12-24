@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kadel Insurance Brokers | On your side | Hyderabad</title>
+<meta name="description" content="Kadel is a direct insurance broker in Hyderabad for factories, companies, shops and families. We work for you, not for the insurance company. IRDAI License No. 127.">
+<!-- DRAFT: remove this line only after Mr. Rajesh Kabra approves the site in writing -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C1009">
+<meta property="og:title" content="Aapki taraf. On your side.">
+<meta property="og:description" content="Insurance for factories, companies, shops and families. Kadel Insurance Brokers Pvt. Ltd., Hyderabad.">
+<meta property="og:image" content="https://sai1169.github.io/kadel-drafts/photos/images/share.jpg">
+<link rel="icon" href="images/icon_walnut-gold.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InstrumentSerif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/hero.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="Kadel Insurance Brokers, home">
+    <img class="on-dark" src="images/full_cream-gold.svg" alt="Kadel Insurance Brokers Pvt. Ltd." width="168" height="40">
+    <img class="on-light" src="images/full_walnut-gold.svg" alt="" width="168" height="40">
+  </a>
+  <nav aria-label="Main">
+    <a href="covers.html">What we cover</a>
+    <a href="founder.html">The founder</a>
+  </nav>
+  <a class="btn wa small" data-topic="I want to get or check a policy" href="https://wa.me/919705533200">Get or check a policy</a>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <video id="heroVideo" autoplay muted loop playsinline poster="images/hero.webp" aria-hidden="true" tabindex="-1">
+    <source src="video/hero-small.mp4" type="video/mp4" media="(max-width:760px)">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-text">
+    <h1>Aapki taraf.<br><i>On your side.</i></h1>
+    <p>Kadel is an insurance broker in Hyderabad, IRDAI License No. 127. An agent works for the insurance company. We work for you, from the policy to the claim.</p>
+    <div class="row">
+      <a class="btn wa" data-topic="I want to get or check a policy" href="https://wa.me/919705533200">Get or check a policy</a>
+      <a class="btn line" href="tel:+914023237563">Call 040-2323 7563</a>
+    </div>
+    <p class="small">Already with Kadel? Call to renew or claim.</p>
+  </div>
+</section>
+
+<nav class="paths" aria-label="What do you need?">
+  <a href="#factories"><b>For my business</b><span>Factory, hall, project, goods, staff medical</span></a>
+  <a href="#shops"><b>For my shop</b><span>Fire, <span class="nb">break-in</span>, cash, jewellery</span></a>
+  <a href="#health"><b>For me or my family</b><span>Health, bike, car, home, accident</span></a>
+  <a href="#claims" class="urgent"><b>I have a claim</b><span>What to do right now</span></a>
+</nav>
+
+<section class="journey" data-scene="charminar" aria-label="A walk through the bazaar to Charminar">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat b1" data-from="-1" data-to="0.24"><h2>Everyone in Hyderabad knows this gate from the outside.</h2></div>
+    <div class="beat card" data-from="0.66" data-to="2">
+      <h2>Your policy is the same. Look inside it.</h2>
+      <p class="say"><i lang="hi-Latn">“Unko har cheez samjhate hain.”</i>We explain everything to them.</p>
+      <p>Most people never read their policy. We read it with you: what is covered, what is not, and what you could lose.</p>
+    </div>
+  </div>
+</section>
+
+<section class="factory" id="factories">
+  <div class="factory-top">
+    <h2>Years to build. One night to lose.</h2>
+    <video controls playsinline preload="none" poster="images/film-poster.webp" width="1280" height="720" aria-label="A one minute film about a factory, a fire and a broker"><source src="video/kadel-film.mp4" type="video/mp4"></video>
+  </div>
+  <div class="factory-gap">
+    <figure class="rebuild"><canvas id="factory" width="1280" height="534" role="img" aria-label="Drawing of a burnt factory that rebuilds as the cover increases"></canvas><figcaption id="factoryNote">Only half the factory can be rebuilt.</figcaption></figure>
+    <div>
+      <h3>Could your policy rebuild your factory today?</h3>
+      <p>Fire insurance for factories is our strongest field. We come to your factory, study the risk and compare quotes from several insurers.</p>
+      <form class="gap" aria-label="Check your insurance gap">
+        <label for="insured"><span>Insured for</span> <output id="insuredOut" for="insured">₹10 crore</output></label>
+        <input id="insured" type="range" min="1" max="50" value="10">
+        <label for="rebuild"><span>Building, machines and stock at today’s price</span> <output id="rebuildOut" for="rebuild">₹20 crore</output></label>
+        <input id="rebuild" type="range" min="1" max="50" value="20">
+        <div class="bar" aria-hidden="true"><i id="gapBar"></i></div>
+        <p id="gapText" aria-live="polite"><b>₹10 crore</b> may not be covered.</p>
+        <small>A simple example to start the talk. It is not a quote or a valuation.</small>
+      </form>
+      <a class="btn wa" data-topic="My factory policy" href="https://wa.me/919705533200">Check my factory policy</a>
+      <p class="or">Own a function hall, run a project or ship goods? <a href="covers.html#for-your-business">See business cover</a></p>
+    </div>
+  </div>
+</section>
+<!-- PHOTO SLOT factory: advisor and factory owner talking. Save as images/photos/factory-advisor.webp and add it above the slider -->
+
+<section class="split dark" id="corporate">
+  <img src="images/covers/group.webp" srcset="images/covers/group-s.webp 560w, images/covers/group.webp 1000w" sizes="(max-width:760px) 100vw, 50vw" alt="Office towers and evening traffic in Hyderabad" width="1000" height="1000" loading="lazy">
+  <div>
+    <h2>Your team keeps the company running. Who looks after them?</h2>
+    <p>Group medical insurance covers your staff under one policy. You can add their husband or wife, children and parents. We compare quotes, explain the policy to you, and help with the claim when someone is in hospital.</p>
+    <p><b>Renewal coming?</b> Send your present policy, staff ages and past claims report.</p>
+    <a class="btn wa" data-topic="Medical cover for my staff" href="https://wa.me/919705533200">Compare my staff policy</a>
+    <p class="or">Or email <a href="mailto:info@kadel.in?subject=Staff%20medical%20policy">info@kadel.in</a></p>
+  </div>
+</section>
+
+<section class="split flip" id="shops">
+  <figure><img src="images/hyderabad/laad-bazaar.webp" alt="Crowds and stalls at Laad Bazaar, seen from Charminar" width="1800" height="1036" loading="lazy"><figcaption>Laad Bazaar, Hyderabad</figcaption></figure>
+  <!-- PHOTO SLOT shop: when ready, save as images/photos/shop.webp and use it in the line above -->
+  <div>
+    <h2>A fire or a <span class="nb">break-in</span> can empty your shop in one night.</h2>
+    <p>From kirana stores to <a href="covers.html#jewel">jewellers</a>: we compare quotes, tell you the price, and explain what is covered and what is not, before you pay.</p>
+    <a class="btn wa" data-topic="Insurance for my shop" href="https://wa.me/919705533200">Ask about my shop</a>
+    <p class="or">Hindi mein baat karni hai? Call <a href="tel:+914023237563">040-2323 7563</a></p>
+  </div>
+</section>
+
+<section class="split" id="health">
+  <img src="images/covers/family.webp" srcset="images/covers/family-s.webp 560w, images/covers/family.webp 1000w" sizes="(max-width:760px) 100vw, 50vw" alt="An older person&#x27;s hands resting on a walking stick" width="1000" height="1000" loading="lazy">
+  <!-- PHOTO SLOT health: advisor talking to a family. Save as images/photos/health.webp and use it in the line above -->
+  <div>
+    <h2>Buying health cover for your parents?</h2>
+    <p>Diabetes, BP, a stent? Tell us before you buy. We compare quotes and explain what is covered, what is not, and any waiting period.</p>
+    <a class="btn wa" data-topic="Health cover for my family" href="https://wa.me/919705533200">Ask about health cover</a>
+    <p class="or">Bike, car, home or accident? <a href="covers.html#motor">See cover for you</a></p>
+  </div>
+</section>
+
+<section class="all">
+  <h2>From a factory to a bike. One broker.</h2>
+  <div class="strip" aria-hidden="true"><div><img src="images/covers/fire-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/machines-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/marine-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/liability-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/halls-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/group-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/shop-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/jewel-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/family-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/motor-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/accident-s.webp" alt="" width="560" height="560" loading="lazy"><img src="images/covers/home-s.webp" alt="" width="560" height="560" loading="lazy"></div></div>
+  <a class="btn cream" href="covers.html">See all twelve covers</a>
+</section>
+
+<section class="paper" aria-labelledby="ad">
+  <div class="sheet">
+    <h2 id="ad" lang="hi">क्या इंश्योरेंस पॉलिसी काग़ज़ का सिर्फ़ एक टुकड़ा है?</h2>
+    <p lang="hi-Latn">Kya insurance policy kaagaz ka sirf ek tukda hai?</p>
+  </div>
+  <div class="paper-text">
+    <h2>Is an insurance policy just a piece of paper?</h2>
+    <p>Our founder once paid for a Hindi newspaper ad to ask this. Most people take the policy, put it in a file and never read it.</p>
+    <p><b>It is only paper until something goes wrong.</b> Then every word matters. Send us your policy, and we will read it with you.</p>
+    <a class="btn cream" data-topic="Please read my policy with me" href="https://wa.me/919705533200">Read my policy with me</a>
+  </div>
+</section>
+
+<section class="claims" id="claims">
+  <div class="claims-top">
+    <h2>Something went wrong?</h2>
+    <div class="row">
+      <a class="btn gold" href="tel:+914023237563">Call 040-2323 7563</a>
+      <a class="btn line" data-topic="A claim. I will send my name and photos" href="https://wa.me/919705533200">Send photos on WhatsApp</a>
+    </div>
+    <p>No answer? Send your name and photos on WhatsApp. No policy paper with you? Call anyway.</p>
+  </div>
+  <div class="claims-two">
+    <div>
+      <h3>Fire, theft or damage</h3>
+      <ol class="steps">
+        <li><b>Safety first.</b> Call the fire brigade, police or ambulance. Go back in only when they say it is safe.</li>
+        <li><b>Tell us and the insurer at once.</b> We help you do it.</li>
+        <li><b>Take photos. Don't clear anything</b> until the surveyor has seen it. Ask for the fire or police report.</li>
+        <li><b>Meet the surveyor.</b> The insurer sends a licensed surveyor. We tell you which papers are needed, and stay involved.</li>
+        <li><b>We follow up</b> with the surveyor and insurer until there is a decision.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>In hospital</h3>
+      <p>Keep these five things ready:</p>
+      <ul class="ready"><li>Policy number or health card</li><li>Photo ID of the patient</li><li>Doctor's advice and test reports</li><li>Discharge summary</li><li>Hospital and medicine bills, with receipts</li></ul>
+      <p class="miss"><b>Cashless refused?</b>Ask the hospital for the reason in writing, and keep every bill. You can usually still claim later.</p>
+      <p>Policy not from us? Call the number on your health card first.</p>
+    </div>
+  </div>
+  <div class="claims-end">
+    <figure class="clip"><video controls playsinline preload="none" poster="images/founder-claims.webp" width="560" height="700"><source src="video/founder-claims.mp4" type="video/mp4"><track kind="captions" src="video/founder-claims.en.vtt" srclang="en" label="English" default></video></figure>
+    <div>
+      <p class="say"><i lang="hi-Latn">“Client ke saath khada rahe.”</i>Stand with the client. Our founder on what a broker must do in a claim. 29 seconds, Hindi with English captions.</p>
+      <small>The insurance company decides every claim under the policy terms. A broker cannot promise payment.</small>
+    </div>
+  </div>
+</section>
+
+<section class="journey" data-scene="buddha" aria-label="The Buddha statue claim">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat hook" data-from="-1" data-to="0.40"><h2>The Buddha in the middle of Tank Bund. <i>Its claim was handled by one of us.</i></h2></div>
+    <div class="beat card" data-from="0.50" data-to="2">
+      <p>In 1990 the statue fell into the lake while it was being installed. <b>Ten people died.</b> The insurance claim was stuck.</p>
+      <p>Our founder, Sri Sohanlal Kadel, had just become a consultant when he was called in. It was one of the early claims he handled. After many inquiries, it was paid.</p>
+      <small>Every claim is decided on its own facts and policy terms.</small>
+    </div>
+  </div>
+</section>
+
+<section class="meet">
+  <figure class="clip"><video controls playsinline preload="none" poster="images/clip-fifty.webp" width="480" height="600"><source src="video/clip-fifty.mp4" type="video/mp4"></video></figure>
+  <div>
+    <h2 lang="hi-Latn">“Main aaj bhi vidyarthi hoon.”</h2>
+    <p class="lead">I am still a student. Sri Sohanlal Kadel, after fifty years in insurance.</p>
+    <a class="btn dark" href="founder.html">Meet the founder</a>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <h2>The people you will deal with.</h2>
+  <div class="faces">
+    <figure><img src="images/sohanlal-kadel.webp" alt="Sri Sohanlal Kadel" width="640" height="800" loading="lazy"><figcaption><b>Sri Sohanlal Kadel</b>Chairman &amp; Managing Director. Past President, Insurance Brokers Association of India</figcaption></figure>
+    <figure><img src="images/rajesh.webp" alt="Rajesh Kabra" width="640" height="800" loading="lazy"><figcaption><b>Rajesh Kabra</b>Director &amp; Principal Officer</figcaption></figure>
+    <figure><img src="images/kishan.webp" alt="Kishan Gopal Kadel" width="640" height="800" loading="lazy"><figcaption><b>Kishan Gopal Kadel</b>Business Development</figcaption></figure>
+  </div>
+  <!-- PHOTO SLOT team: save as images/photos/team.webp and remove these comment marks
+  <figure class="wide"><img src="images/photos/team.webp" alt="The Kadel team at the office" loading="lazy"></figure> -->
+  <div class="advisors">
+    <p>Behind them are senior advisors who spent their careers inside insurance companies. They check policies and guide claims.</p>
+    <dl>
+      <div><dt>N.V. Satyanarayana</dt><dd>Claims, 40 years</dd></div>
+      <div><dt>Suresh D. Boda</dt><dd>Claims, 38 years</dd></div>
+      <div><dt>A. Francis</dt><dd>Claims, 40 years</dd></div>
+      <div><dt>Brahmam</dt><dd>Underwriting, 35 years</dd></div>
+    </dl>
+  </div>
+  <ol class="years" aria-label="Company timeline">
+    <li><b>1992</b>A small insurance consultancy opens in Hyderabad</li>
+    <li><b>1993</b>It becomes a company</li>
+    <li><b>2003</b>Licensed as a direct broker, IRDAI License No. 127</li>
+    <li><b>Today</b>Factories, companies, shops and families</li>
+  </ol>
+</section>
+
+<section class="partners">
+  <div class="partners-top"><h2>Our insurance partners</h2><p>We compare quotes from them. We belong to none of them. The insurer you choose pays our commission.</p></div>
+  <div class="names">
+    <div><h3>Public sector</h3><ul><li>New India Assurance</li><li>United India</li><li>Oriental Insurance</li><li>National Insurance</li><li>AIC of India</li><li>ECGC</li></ul></div>
+    <div><h3>Private</h3><ul><li>Acko General</li><li>Bajaj General</li><li>Chola MS</li><li>Generali Central</li><li>Go Digit</li><li>HDFC ERGO</li><li>ICICI Lombard</li><li>IFFCO Tokio</li><li>IndusInd General (earlier Reliance General)</li><li>Kshema General</li><li>Liberty General</li><li>Magma General</li><li>Navi General</li><li>Raheja QBE</li><li>Royal Sundaram</li><li>SBI General</li><li>Shriram General</li><li>TATA AIG</li><li>Universal Sompo</li><li>Zuno General</li><li>Zurich Kotak</li></ul></div>
+    <div><h3>Health</h3><ul><li>Star Health</li><li>Care Health</li><li>Aditya Birla Health</li><li>ManipalCigna</li><li>Niva Bupa</li><li>Galaxy Health</li><li>Narayana Health</li></ul></div>
+  </div>
+  <small>All names belong to their owners.</small>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>What do you want to protect?</h2>
+    <p>Write two lines. It opens in your WhatsApp, so you can check it before you send. This page stores nothing. Leave out stock values and addresses; we can talk about those in person. Papers can come to <a href="mailto:info@kadel.in">info@kadel.in</a>.</p>
+    <address>
+      <a href="tel:+914023237563"><span>Call</span>040-2323 7563</a>
+      <a href="mailto:info@kadel.in"><span>Email</span>info@kadel.in</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kadel+Insurance+Brokers+Mogul+Apartment+Deccan+Towers+Basheer+Bagh+Hyderabad" target="_blank" rel="noopener"><span>Visit</span>402, Mogul Apartment, Deccan Towers, Basheer Bagh, Hyderabad</a>
+    </address>
+    <figure><img src="images/office-sofa.webp" alt="Sohanlal Kadel talking with two men on the office sofa" width="1400" height="933" loading="lazy"><figcaption>Sit with us at our Basheer Bagh office. Call first.</figcaption></figure>
+    <!-- PHOTO SLOT building: save as images/photos/building.webp and use it in the line above -->
+  </div>
+  <form id="enquiry">
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="topic">I need help with</label>
+    <select id="topic" name="topic">
+      <option>Getting or checking a policy</option>
+      <option>Renewing my policy</option>
+      <option>My factory, hall, project or shipment</option>
+      <option>Medical cover for my staff</option>
+      <option>My shop or jewellery</option>
+      <option>Health, bike, car or accident cover</option>
+      <option>A claim</option>
+    </select>
+    <label for="msg">Anything we should know? <em>Optional</em></label>
+    <textarea id="msg" name="msg" rows="4"></textarea>
+    <button class="btn wa" type="submit">Send on WhatsApp</button>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <img src="images/full_cream-gold.svg" alt="Kadel Insurance Brokers Pvt. Ltd." width="190" height="45" loading="lazy">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="covers.html">What we cover</a><a href="founder.html">The founder</a></nav>
+  </div>
+  <p><b>Kadel Insurance Brokers Pvt. Ltd.</b><br>Direct Insurance Broker (General)<br>IRDAI License No. 127<br><mark>Licence validity and CIN: to be confirmed</mark></p>
+  <p><b>Office</b><br>402, Mogul Apartment, Deccan Towers,<br>Basheer Bagh, Hyderabad<br><a href="tel:+914023237563">040-2323 7563</a></p>
+  <p>Insurance is the subject matter of solicitation. Kadel is a broker, not an insurance company. IRDAI does not endorse any broker or insurance product. Please read the policy wording carefully before you buy.</p>
+  <p>Complaint? Write to <a href="mailto:info@kadel.in">info@kadel.in</a>. You can also use IRDAI's <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener">Bima Bharosa</a> portal.</p>
+  <p class="credits">Photos of Hyderabad, recoloured and cut out for this page: <a href="https://commons.wikimedia.org/wiki/File:Charminar_Ramzan_Nights.jpg" target="_blank" rel="noopener">Charminar at night</a> by Santoshvelamala1996, <a href="https://commons.wikimedia.org/wiki/File:A_typical_day_at_the_Charminar.jpg" target="_blank" rel="noopener">the gate</a> by Udayvanjila and <a href="https://commons.wikimedia.org/wiki/File:Charminar_with_crowd.jpg" target="_blank" rel="noopener">under the arch</a> by MusthafaJ, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Laad_Bazaar_as_seen_from_charminar.jpg" target="_blank" rel="noopener">Laad Bazaar</a> by deadrat, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Peaceful_Evening_at_Tank_Bund_%E2%80%93_Hyderabad,_India.jpg" target="_blank" rel="noopener">Hussain Sagar</a> by Mohammad Anees Qamar, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Blessing_hand,buddha,lumbini_park,hyderabad,A.P_-_panoramio.jpg" target="_blank" rel="noopener">the Buddha</a> by rajaraman sundaram, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. Our versions of the three Charminar photos are shared under the same licence. Cover photos, cropped and recoloured: <a href="https://commons.wikimedia.org/wiki/File:Duisburg,_Landschaftspark_Duisburg-Nord,_Hochofen_5,_Ausblick_--_2024_--_4241.jpg" target="_blank" rel="noopener">Factory at dusk</a> by Dietmar Rabich, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_Uhrwerk_--_2019_--_3060.jpg" target="_blank" rel="noopener">Gears</a> by Dietmar Rabich, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Sara_Borchard_(IMO_9354428)_arriving_at_Dublin.jpg" target="_blank" rel="noopener">Container ship</a> by Niels Johannes, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:High_Court_Of_Telangana_State_(73051).jpg" target="_blank" rel="noopener">Telangana High Court</a> by Kavali Chandrakanth KCK, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Chowry_Decoration.JPG" target="_blank" rel="noopener">Wedding stage</a> by Dhimant12, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyderabad_%E2%80%93_A_Symbol_of_Modern_Urban_Growth_in_India.jpg" target="_blank" rel="noopener">Hyderabad offices</a> by Mohammad Anees Qamar, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Hyderabad,_India_(30178402284).jpg" target="_blank" rel="noopener">Shop in Hyderabad</a> by Luca Sartoni, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:India_del_sud,_collana_a_mango,_in_oro,_argento,_rubini,_diamanti_smeraldi,_xix_secolo,_02.jpg" target="_blank" rel="noopener">Temple necklace</a> by Francesco Bini, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Old_Hands.jpg" target="_blank" rel="noopener">Old hands</a> by Sharada Prasad CS, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Fatehpur-14-Royal_Enfield-20131008.jpg" target="_blank" rel="noopener">Motorcycle</a> by Daniel VILLAFRUELA., <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:MT_helmet.jpg" target="_blank" rel="noopener">Helmet</a> by Vignesh3597, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Rainbow_over_a_building_in_Hyderabad.jpg" target="_blank" rel="noopener">Rainbow</a> by iMahesh, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Our versions of the CC BY-SA photos are shared under the same licence.</p>
+  <p class="credits">Draft for review. Not published by Kadel yet.</p>
+</footer>
+
+<div class="dock" aria-label="Quick contact">
+  <a class="btn wa" data-topic="I want to get or check a policy" href="https://wa.me/919705533200">Get or check a policy</a>
+  <a class="btn gold" href="tel:+914023237563">Call</a>
+</div>
+<script src="site.js" defer></script>
+</body>
+</html>
