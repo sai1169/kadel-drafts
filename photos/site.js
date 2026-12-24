@@ -69,13 +69,13 @@ if ($("insured")) {
 }
 
 // The header turns solid as soon as the page moves. The phone bar appears after the first screen.
-const first = document.querySelector(".hero, .covers-top"), bar = document.querySelector(".top"), dock = document.querySelector(".dock");
+const first = document.querySelector(".hero, .covers-top, .factory-top, .claims-top"), bar = document.querySelector(".top"), dock = document.querySelector(".dock");
 new IntersectionObserver(([e]) => {
   dock.classList.toggle("show", !e.isIntersecting);
 }, { rootMargin: "-80px 0px 0px" }).observe(first);
 
-// Inside the claims section, the phone bar offers claim help instead.
-const claims = $("claims"), ask = dock.querySelector("[data-topic]");
+// On the claims page, the phone bar offers claim help instead.
+const claims = document.querySelector(".claims"), ask = dock.querySelector("[data-topic]");
 if (claims) {
   const usual = { text: ask.textContent, href: ask.href };
   new IntersectionObserver(([e]) => {
@@ -84,7 +84,12 @@ if (claims) {
   }, { rootMargin: "-45% 0px -45% 0px" }).observe(claims);
 }
 
-const solid = () => bar.classList.toggle("solid", scrollY > 24);
+// On a phone the logo row slides away while reading down, and returns when the person scrolls up. The menu row stays.
+let last = scrollY;
+const solid = () => {
+  bar.classList.toggle("solid", scrollY > 24);
+  if (Math.abs(scrollY - last) > 6) { bar.classList.toggle("tuck", scrollY > last && scrollY > 200); last = scrollY; }
+};
 addEventListener("scroll", solid, { passive: true }); solid();
 
 const heroVideo = $("heroVideo");
