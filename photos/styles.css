@@ -80,9 +80,12 @@ h1 i{color:var(--gold-light)}
 .paths .urgent:hover{background:var(--dark)}
 
 /* Photo walks that play as you scroll */
-.journey{position:relative;height:280vh;background:#3A2A1C;color:var(--ivory)}
-.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(#263f5a,#8c7a5c 42%,#d9912c 60%,#4a3422 63%)}
-[data-scene=charminar] .stage{background:linear-gradient(#0A0B10,#14100D 52%,#2A1C12)}
+.journey{position:relative;height:290vh;background:#3A2A1C;color:var(--ivory)}
+.journey[data-scene=buddha]{height:350vh}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#4a3422 50% 50%/cover}
+/* the first picture shows at once; the 3D scene fades in over it */
+[data-scene=charminar] .stage{background-color:#0A0B10;background-image:url(images/3d/charminar-first.webp)}
+[data-scene=buddha].near .stage{background-image:url(images/3d/buddha-first.webp)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
 .stage.ready canvas{opacity:1}
 .beat{position:absolute;left:var(--side);display:grid;gap:16px;opacity:0;pointer-events:none}
@@ -101,9 +104,8 @@ h1 i{color:var(--gold-light)}
 .facts dt{color:var(--gold-light);font-weight:600}
 .facts dd{font-size:16px;line-height:1.5}
 /* Motion turned off: a still picture and the same words */
-.journey.still{height:auto}
-.journey.still .stage{position:relative;height:auto;display:grid;gap:22px;padding:var(--band) var(--side);background:url(images/hyderabad/bazaar-s.webp) 50% 50%/cover}
-.journey.still[data-scene=buddha] .stage{background-image:url(images/hyderabad/lake-real-s.webp)}
+.journey.still,.journey.still[data-scene]{height:auto}
+.journey.still .stage{position:relative;height:auto;display:grid;gap:22px;padding:var(--band) var(--side);}
 .journey.still canvas{display:none}
 .journey.still .beat{position:static;opacity:1!important;visibility:visible!important;width:min(600px,100%)}
 
@@ -284,7 +286,8 @@ address span{font-weight:400;color:var(--soft)}
   .hero .row{gap:10px}
   .row .btn,.split .btn,.factory .btn,.paper .btn,.meet .btn,.cover .btn{width:100%}
   .paths a{padding:20px 16px}.paths b{font-size:18px}.paths span{font-size:16px}
-  .journey{height:230vh}
+  .journey{height:240vh}.journey[data-scene=buddha]{height:290vh}
+  [data-scene=charminar] .stage{background-image:url(images/3d/charminar-first-s.webp)}[data-scene=buddha].near .stage{background-image:url(images/3d/buddha-first-s.webp)}
   .b1{width:auto;right:var(--side);top:88px}.b1 h2{font-size:42px}
   .hook{width:auto;left:var(--side);bottom:108px}.hook h2{font-size:46px}
   .card{width:auto;right:var(--side);bottom:88px;gap:12px;padding:18px 20px;font-size:16px;line-height:1.5}

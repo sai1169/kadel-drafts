@@ -96,10 +96,14 @@ if (heroVideo) {
 const clips = [...document.querySelectorAll("video[controls]")];
 clips.forEach((v) => v.addEventListener("play", () => clips.forEach((o) => o !== v && o.pause())));
 
-// Photo walks play as the person scrolls. Each loads when it is near, and is cleared from memory when it is far.
+// The two 3D places play as the person scrolls. Their files are fetched quietly once the page has settled,
+// each is drawn when it is near, and it is cleared from memory when it is far.
 const canDraw = () => { try { const c = document.createElement("canvas").getContext("webgl2"); c?.getExtension("WEBGL_lose_context")?.loseContext(); return !!c; } catch { return false; } };
+const whenIdle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 600));
+const settled = new Promise((ok) => { const go = () => whenIdle(ok); if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); });
+const quiet = (which) => settled.then(() => import("./scene.js")).then((m) => m.prepare(which)).catch(() => {});
 const journeys = [...document.querySelectorAll(".journey")];
-if (journeys.length && (calm || navigator.connection?.saveData || !canDraw())) journeys.forEach((j) => j.classList.add("still"));
+if (journeys.length && (calm || navigator.connection?.saveData || !canDraw())) journeys.forEach((j) => j.classList.add("still", "near"));
 else journeys.forEach((journey) => {
   const stage = journey.querySelector(".stage"), beats = [...stage.querySelectorAll(".beat")];
   let view = null, loading = false, failed = false;
@@ -124,12 +128,13 @@ else journeys.forEach((journey) => {
       view = await start({ canvas, which: journey.dataset.scene, onReady: () => stage.classList.add("ready") });
       journey.view = view; update(); view.run(visible());
     } catch (err) {
-      failed = true; console.warn("photo walk not available", err); journey.classList.add("still");
+      failed = true; console.warn("3D scene not available", err); journey.classList.add("still");
     }
     loading = false;
   };
   const clear = () => { if (!view) return; stage.classList.remove("ready"); view.dispose(); view = journey.view = null; };
-  new IntersectionObserver(([e]) => e.isIntersecting && load(), { rootMargin: "110% 0px" }).observe(journey);
+  new IntersectionObserver(([e]) => e.isIntersecting && load(), { rootMargin: "120% 0px" }).observe(journey);
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); journey.classList.add("near"); quiet(journey.dataset.scene); } }, { rootMargin: "500% 0px" }).observe(journey);
   new IntersectionObserver(([e]) => !e.isIntersecting && clear(), { rootMargin: "320% 0px" }).observe(journey);
   new IntersectionObserver(() => view?.run(visible())).observe(journey);
   document.addEventListener("visibilitychange", () => view?.run(visible()));
