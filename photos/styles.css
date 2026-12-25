@@ -29,6 +29,7 @@ ul,ol{list-style:none}
 .skip:focus{left:12px;top:12px}
 .nb,a[href^="tel:"]{white-space:nowrap}
 .lead{font-size:clamp(19px,1.6vw,23px);line-height:1.45}
+.lead a{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
 .say i{display:block;font:italic clamp(26px,2.3vw,34px)/1.2 var(--serif);margin-bottom:4px}
 
 /* Buttons. Green opens WhatsApp, gold calls or claims. One main button in each section */
@@ -77,22 +78,24 @@ h1 i{color:var(--gold-light)}
 .hero.inner h1{font-size:clamp(46px,5.6vw,84px);line-height:.98}
 .place{position:absolute;z-index:1;right:14px;bottom:12px;padding:4px 10px;background:rgba(28,16,9,.74);border-radius:4px;font-size:15px}
 
-/* Five ways in: a big photograph, then a few words under it */
-.ways{padding:var(--band) var(--side);display:grid;gap:clamp(28px,3.4vw,48px)}
-.ways>div{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(36px,4.4vw,64px) clamp(20px,2.4vw,36px)}
-.ways>div>a{grid-column:span 2}.ways>div>a:nth-child(-n+2){grid-column:span 3}
-.ways>div>a:nth-child(n+3) b{font-size:clamp(28px,2.5vw,36px)}
-.ways>.lead{max-width:none;border-top:1px solid var(--line);padding-top:clamp(20px,2vw,28px)}
-.lead a{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
+/* Home: four needs side by side, all on one screen, and a claim always one tap away */
+.ways{padding:clamp(48px,5vw,76px) var(--side);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,2vw,30px) clamp(28px,5vw,80px);align-items:end}
+.ways>p{justify-self:end;text-align:right;max-width:none;color:var(--soft)}.ways>p .nb{display:block;width:fit-content;margin-left:auto}
+.ways>p a{font-weight:600;color:var(--walnut);text-underline-offset:4px;text-decoration-color:var(--gold)}
+.ways>div,.ways>.urgent{grid-column:1/-1}
+.ways>div{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.5vw,22px)}
 .ways>div>a,.tiles a{display:block;text-decoration:none;scroll-margin-top:90px}
 .ways img,.tiles img{width:100%;height:auto;object-fit:cover;border-radius:6px;transition:filter .25s}
-.ways img{aspect-ratio:3/2}
+.ways img{height:clamp(170px,min(34svh,24vw),330px)}
 .ways a:hover img,.tiles a:hover img{filter:brightness(1.1)}
-.ways b,.tiles b{display:block;margin-top:18px;font:400 clamp(32px,3.2vw,46px)/1.05 var(--serif)}
+.ways b,.tiles b{display:block;margin-top:14px;font:400 clamp(26px,2.2vw,32px)/1.05 var(--serif)}
 .ways a:hover b,.tiles a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
-.ways span,.tiles span{color:var(--soft);font-size:18px;line-height:1.45}
-.ways a>span,.tiles a>span{display:block;margin-top:6px}
-.ways .nb{color:inherit}
+.ways a>span,.tiles span{color:var(--soft);font-size:17px;line-height:1.45}
+.ways a>span,.tiles a>span{display:block;margin-top:5px}
+.ways .urgent{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px clamp(20px,2.2vw,30px) 22px;background:var(--dark);color:var(--cream);border-radius:6px;text-decoration:none;transition:background .2s}
+.ways .urgent:hover{background:var(--walnut)}
+.ways .urgent b{margin:0}
+.ways .urgent>span{margin:0;color:var(--gold-light);font-weight:600;text-decoration:underline;text-underline-offset:6px}
 
 /* What we cover: the same picture and words, for all twelve */
 .tiles{padding:clamp(48px,5vw,76px) var(--side) 0;display:grid;gap:clamp(22px,2.4vw,34px)}
@@ -128,6 +131,16 @@ h1 i{color:var(--gold-light)}
 .facts div{display:grid;grid-template-columns:84px 1fr;gap:14px}
 .facts dt{color:var(--gold-light);font-weight:600}
 .facts dd{font-size:16px;line-height:1.5}
+/* Home: one screen. The statue turns as the page goes by, and nobody has to scroll through it */
+.journey.pass,.journey.pass[data-scene]{height:auto}
+.pass .stage{position:relative;height:min(94svh,860px);min-height:600px}
+[data-scene=buddha].pass.near .stage{background-image:url(images/3d/buddha-home.webp)}
+.story{position:absolute;z-index:1;right:var(--side);top:50%;transform:translateY(-50%);width:min(520px,40vw);display:grid;gap:22px;color:var(--cream)}
+.story h2{font-size:clamp(40px,4.3vw,64px);line-height:.98}
+.story i{display:block;color:var(--glow)}
+.story small{color:var(--sand)}
+.journey.pass.still .stage{display:block;height:min(94svh,860px);padding:0}
+
 /* Motion turned off: a still picture and the same words */
 .journey.still,.journey.still[data-scene]{height:auto}
 .journey.still .stage{position:relative;height:auto;display:grid;gap:22px;padding:var(--band) var(--side);}
@@ -214,7 +227,8 @@ h1 i{color:var(--gold-light)}
 .faces img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;border-radius:6px;filter:sepia(.25) saturate(.85)}
 .faces figcaption{margin-top:14px;font-size:16px;line-height:1.45;color:var(--soft);max-width:34ch}
 .faces b{display:block;font-size:19px;color:var(--walnut)}
-.wide img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:6px}
+.wide img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 30%;border-radius:6px}
+.wide figcaption{margin-top:10px;font-size:16px;color:var(--soft)}
 .advisors{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,5vw,80px)}
 .advisors dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px}
 dt{font-weight:600}
@@ -233,8 +247,6 @@ dt{font-weight:600}
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);padding:var(--band) var(--side)}
 .contact>div{display:grid;gap:24px;align-content:start}
-.contact figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
-.contact figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 address{font-style:normal;display:grid}
 address a{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}
 address a:hover{color:var(--green)}
@@ -245,6 +257,7 @@ address span{font-weight:400;color:var(--soft)}
 #enquiry input,#enquiry select,#enquiry textarea{width:100%;min-height:54px;padding:12px 14px;border:1.5px solid #CDB88F;border-radius:6px;background:#fff;color:var(--walnut);font:17px/1.4 var(--sans)}
 #enquiry textarea{resize:vertical}
 #enquiry .btn{margin-top:18px;width:100%}
+#enquiry small{margin-top:10px;color:var(--soft)}
 
 /* What we cover */
 .covers{background:var(--paper)}
@@ -284,7 +297,6 @@ address span{font-weight:400;color:var(--soft)}
 .foot-top nav{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px;color:var(--cream)}
 .foot-top nav a{padding:8px 0}
 .foot b{color:var(--cream)}
-.foot mark{background:none;color:var(--gold-light);border-bottom:1px dashed}
 .credits{grid-column:1/-1;border-top:1px solid rgba(245,234,211,.16);padding-top:18px;max-width:none}
 .dock{display:none}
 
@@ -304,6 +316,7 @@ address span{font-weight:400;color:var(--soft)}
   .top.tuck .up,.top.tuck .logo{visibility:hidden}
   .logo img{width:128px}
 }
+@media(max-width:900px){.ways{grid-template-columns:minmax(0,1fr)}.ways>p{order:3;justify-self:start;text-align:left}.ways>p .nb{margin:4px 0 0}}
 @media(min-width:560px) and (max-width:900px){.top nav{justify-content:flex-start;gap:34px}}
 @media(max-width:760px){
   html{scroll-padding-top:56px}
@@ -319,7 +332,14 @@ address span{font-weight:400;color:var(--soft)}
   .row .btn,.factory .btn,.paper .btn,.meet .btn,.cover .btn{width:100%}
   .hero.inner{min-height:0}.hero.inner::after{background:linear-gradient(0deg,var(--dark) 42%,rgba(28,16,9,.74) 55%,rgba(28,16,9,0) 76%,rgba(28,16,9,.8))}.hero.inner>img{top:0;height:58%}.hero.inner .hero-text{padding-top:44vh;padding-bottom:40px}.hero.inner h1{font-size:44px}
   .place{top:calc(44vh - 60px);bottom:auto}
-  .ways>div{grid-template-columns:minmax(0,1fr);gap:36px}.ways>div>a:nth-child(n){grid-column:auto}.ways>div>a:nth-child(n) b{font-size:34px;margin-top:14px}.ways a>span{margin-top:4px}
+  .ways{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:30px 48px}
+  .ways>div{grid-template-columns:1fr 1fr;gap:18px 14px}.ways img{height:clamp(98px,16svh,150px)}.ways b{font-size:25px;margin-top:10px}.ways a>span{font-size:16px;line-height:1.35;margin-top:2px}
+  .ways>p{margin-top:4px}
+  .ways .urgent{padding:16px 18px 18px}
+  .pass .stage{height:760px;min-height:0}
+  [data-scene=buddha].pass.near .stage{background-image:url(images/3d/buddha-home-s.webp)}
+  .story{inset:auto var(--side) 40px;transform:none;width:auto;gap:14px}.story h2{font-size:38px}.story .btn{width:100%}
+  .journey.pass.still .stage{height:760px}
   .tiles>div,.tiles.t4>div{grid-template-columns:1fr 1fr;gap:28px 14px}.tiles img{aspect-ratio:1}.tiles.t2 img{aspect-ratio:1}.tiles b{font-size:25px;margin-top:10px}.tiles a>span{font-size:16px;line-height:1.4}
   .journey{height:240vh}.journey[data-scene=buddha]{height:290vh}
   [data-scene=charminar] .stage{background-image:url(images/3d/charminar-first-s.webp)}[data-scene=buddha].near .stage{background-image:url(images/3d/buddha-first-s.webp)}

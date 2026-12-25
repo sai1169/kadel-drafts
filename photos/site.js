@@ -111,11 +111,11 @@ const journeys = [...document.querySelectorAll(".journey")];
 if (journeys.length && (calm || navigator.connection?.saveData || !canDraw())) journeys.forEach((j) => j.classList.add("still", "near"));
 else journeys.forEach((journey) => {
   const stage = journey.querySelector(".stage"), beats = [...stage.querySelectorAll(".beat")];
-  let view = null, loading = false, failed = false;
+  let view = null, loading = false, failed = false; const pass = journey.classList.contains("pass");
   const box = () => journey.getBoundingClientRect();
   const visible = () => { const b = box(); return !document.hidden && b.bottom > 0 && b.top < innerHeight; };
   const update = () => {
-    const b = box(), p = Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - stage.offsetHeight)));
+    const b = box(), p = Math.min(1, Math.max(0, pass ? (innerHeight - b.top) / (innerHeight + b.height) : -b.top / Math.max(1, b.height - stage.offsetHeight)));
     view?.set(p);
     beats.forEach((el) => {
       const o = Math.min(1, Math.max(0, Math.min((p - el.dataset.from) / 0.05, (el.dataset.to - p) / 0.05)));
@@ -130,7 +130,7 @@ else journeys.forEach((journey) => {
       const old = stage.querySelector("canvas"), canvas = document.createElement("canvas");
       canvas.setAttribute("aria-hidden", "true"); old.replaceWith(canvas);
       const { start } = await import("./scene.js");
-      view = await start({ canvas, which: journey.dataset.scene, onReady: () => stage.classList.add("ready") });
+      view = await start({ canvas, which: journey.dataset.scene, pass, onReady: () => stage.classList.add("ready") });
       journey.view = view; update(); view.run(visible());
     } catch (err) {
       failed = true; console.warn("3D scene not available", err); journey.classList.add("still");

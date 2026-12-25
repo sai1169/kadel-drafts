@@ -200,8 +200,14 @@ const BUDDHA = {
         vec3 c=mix(vec3(.018,.030,.036),pano(q3,2.6)*.92,clamp(f,0.,1.)); float far=smoothstep(200.,1100.,d); c=mix(c,pano(normalize(vec3(v.xy,.012)),2.)*.8,far*.6);
         o=vec4(grain(sqrt(c)),mix(.80,1.,smoothstep(60.,220.,d)));}`);
     this.statue = g.mesh(await statueShape());
+    // home only: the side with the words goes dark, and stays warm while it does
+    this.pShade = g.program(`layout(location=0) in vec3 aP; out vec2 U; void main(){U=vec2(aP.x*.5+.5,aP.z);gl_Position=vec4(aP.x,aP.z*2.-1.,0.,1.);}`, `in vec2 U; uniform float uTall,uAdd; void main(){float t=uTall>.5?1.-smoothstep(.34,.66,U.y):smoothstep(.40,.74,U.x);o=vec4(uAdd>.5?vec3(.092,.050,.027)*t:pow(vec3(.13,.055,.026),vec3(t)),1.);}`);
   },
-  where(p, W, H) {
+  where(p, W, H, pass, time) {
+    if (pass) {                                                       // home: one screen, and the statue turns as the page goes by
+      const up = W <= 760, a = mix(-.75, .55, p) + Math.sin(time * .16) * .03, R = up ? 66 : 60;
+      return { eye: [Math.sin(a) * R, -Math.cos(a) * R, mix(2.4, 8, p)], at: [0, 0, 14.2], fov: up ? 50 : 38, shift: up ? [0, .31] : [-.29, 0] };
+    }
     const tall = H > W, turn = -.42 + p * 6.98, a = turn;          // a little more than once around, ending at the face
     const e = ease(0, 1, p), R = mix(mix(70, 52, ease(0, .22, p)), 39, ease(.3, 1, p)) * (tall ? 1.18 : 1), z = 1.6 + 6.3 * Math.sin(Math.PI * clamp(p * 1.05)) + 4 * e;
     const at = [0, 0, mix(12.5, 17.4, e)], eye = [Math.sin(a) * R, -Math.cos(a) * R, z];
@@ -227,6 +233,7 @@ const BUDDHA = {
       const right = (sx * w * r[0] + sy * w * r[1]) > 0, u = right ? (w > 8 ? .75 : .5) : (w > 8 ? 0 : .25); g.use(this.pCard, { tC: lion, uO: [sx * w, sy * w, 0], uX: [r[0] / l * .47, r[1] / l * .47, 0], uZ: [z - .06, z + 1.18], uUV: [u + .004, 0, u + .246, 1], uTone: [.95, .82, .68], uMirror: 0, uLake: LAKE, uFade: 1 }); this.quad();
     }
     cards(0);
+    if (g.pass) { gl.disable(gl.DEPTH_TEST); const uTall = g.narrow ? 1 : 0; gl.blendFunc(gl.DST_COLOR, gl.ZERO); g.use(this.pShade, { uTall, uAdd: 0 }); this.quad(); gl.blendFunc(gl.ONE, gl.ONE); g.use(this.pShade, { uTall, uAdd: 1 }); this.quad(); }
   },
 };
 
@@ -299,7 +306,7 @@ function along(path, p) {
   return { eye: [0, 1, 2].map((k) => go((s) => s[1][k])), at: [0, 1, 2].map((k) => go((s) => s[2][k])), fov: go((s) => s[3]) };
 }
 
-export async function start({ canvas, which, onReady }) {
+export async function start({ canvas, which, pass, onReady }) {
   const scene = SCENES[which], phone = small();
   const loads = scene.near.map((n) => picture(n));
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: true, powerPreference: "high-performance" });
@@ -315,10 +322,10 @@ export async function start({ canvas, which, onReady }) {
   }
   function draw() {
     if (gone || !W) return;
-    const w = canvas.width, h = canvas.height, at = scene.where ? scene.where(p, W, H) : along(scene.path, p), cam = camera(at.eye, at.at, scene.lens ? scene.lens(at.fov, W, H, p) : at.fov, w / h, at.shift || scene.shift(p, W, H));
+    const w = canvas.width, h = canvas.height, at = scene.where ? scene.where(p, W, H, pass, time) : along(scene.path, p), cam = camera(at.eye, at.at, scene.lens ? scene.lens(at.fov, W, H, p) : at.fov, w / h, at.shift || scene.shift(p, W, H));
     gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE);
     gl.clearColor(...scene.sky, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    g.H = h; g.common = { uVP: cam.vp, uEye: cam.eye, uTime: time }; scene.draw(g, p, cam);
+    g.H = h; g.pass = pass; g.narrow = W <= 760; g.common = { uVP: cam.vp, uEye: cam.eye, uTime: time }; scene.draw(g, p, cam);
   }
   function frame(now) {
     raf = live ? requestAnimationFrame(frame) : 0;
