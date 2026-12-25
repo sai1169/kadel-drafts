@@ -69,7 +69,7 @@ if ($("insured")) {
 }
 
 // The header turns solid as soon as the page moves. The phone bar appears after the first screen.
-const first = document.querySelector(".hero, .covers-top, .factory-top, .claims-top"), bar = document.querySelector(".top"), dock = document.querySelector(".dock");
+const first = document.querySelector(".hero, .covers-top, .factory-top, .claims-top, .paper-top"), bar = document.querySelector(".top"), dock = document.querySelector(".dock");
 new IntersectionObserver(([e]) => {
   dock.classList.toggle("show", !e.isIntersecting);
 }, { rootMargin: "-80px 0px 0px" }).observe(first);

@@ -87,17 +87,20 @@ const CHARMINAR = {
       void main(){U=aU; float d=textureLod(tD,aU,0.).r*uK.z, Z=1./(uK.x*d+uK.y); Z=mix(uFar.x,Z,smoothstep(uFar.y*.3,uFar.y,d));
         vec2 u=vec2(aU.x-.5,(aU.y-.5)*uK.w)*${"1."}; float s=sin(-cA.z),k=cos(-cA.z); u=vec2(k*u.x-s*u.y,s*u.x+k*u.y); u/=FOCAL;
         s=sin(cA.x);k=cos(cA.x); float y=k+s*u.y, z=s-k*u.y; s=sin(cA.y);k=cos(cA.y); vec3 r=vec3(k*u.x+s*y,-s*u.x+k*y,z);
-        P=cC+r*Z; gl_Position=uVP*vec4(P,1.);}`.replace("uniform vec2 uFar;", "uniform vec2 uFar; uniform float FOCAL;"), `in vec2 U; in vec3 P; uniform sampler2D tC; uniform vec4 uCut; uniform float uSoft,uLive,uNear;
+        P=cC+r*Z; gl_Position=uVP*vec4(P,1.);}`.replace("uniform vec2 uFar;", "uniform vec2 uFar; uniform float FOCAL;"), `in vec2 U; in vec3 P; uniform sampler2D tC; uniform vec4 uCut; uniform float uSoft,uLive,uNear,uBox;
       void main(){ if(P.y<uCut.x)discard; vec3 c=texture(tC,U,uSoft).rgb; float l=max(c.r,max(c.g,c.b));
         c*=1.+uLive*smoothstep(.62,1.,l)*(n(U*vec2(150.,96.)+uTime*vec2(.9,1.3))-.5)*.42;
         vec2 e=min(U,1.-U); float a=uFade*smoothstep(0.,.02,e.x)*mix(1.,smoothstep(uCut.z,uCut.y,P.y),step(.5,uCut.w))*smoothstep(0.,.04,U.y)*mix(1.,smoothstep(14.,60.,P.y-uEye.y)*(1.-smoothstep(20.,36.,abs(P.x))),uNear);
-        o=vec4(grain(c),a);}`);
+        a*=mix(1.,smoothstep(0.,.055,max(.386-U.x,U.x-.582)),uBox*(1.-smoothstep(.497,.513,U.y)));   // the photo was cut in a box around the gate, so its edges melt into the night
+        if(a<.012)discard; o=vec4(grain(c),a);}`);
     // Street at the foot of the gate.
     this.quad = g.mesh((() => { const s = new Shape(); s.quad([-1, 0, 0], [1, 0, 0], [1, 0, 1], [-1, 0, 1], [0, 0, 1]); return s; })());
     this.pStreet = g.program(`layout(location=0) in vec3 aP; out vec3 P; void main(){P=vec3(aP.x*140.,mix(-190.,60.,aP.z),-.15);gl_Position=uVP*vec4(P,1.);}`, `in vec3 P;
       void main(){float d=max(abs(P.x)-9.,0.)+max(-10.-P.y,0.); float g=exp(-d*.055); vec2 q=P.xy; float s=n(q*vec2(1.7,.35))*.6+n(q*vec2(7.,1.6))*.4;
         vec2 t=abs(fract(q/vec2(1.5,1.1)+vec2(.5*mod(floor(q.y/1.1),2.),0.))-.5); float far=length(P-uEye); float j=smoothstep(.44,.5,max(t.x,t.y))*(1.-smoothstep(8.,40.,far));
-        vec3 c=vec3(.050,.040,.036)+vec3(1.,.60,.24)*g*(.10+.30*s*s); c*=1.-.45*j; c=mix(c,vec3(.030,.034,.045),smoothstep(50.,150.,far)); o=vec4(grain(c),1.);}`);
+        vec3 c=vec3(.050,.040,.036)+vec3(1.,.60,.24)*g*(.10+.30*s*s); c*=1.-.45*j; c=mix(c,vec3(.112,.071,.044),smoothstep(50.,150.,far));
+        c+=vec3(.20,.115,.05)*(.45+.9*s)*exp(-length(max(abs(q)-13.,0.))*.05)*smoothstep(38.,105.,far);   // floodlight on the street, seen from afar
+        o=vec4(grain(c),1.);}`);
     // Real people from a photograph, in the evening shadow.
     this.pPeople = g.program(`layout(location=0) in vec3 aP; uniform vec4 uAt; uniform float uFlip; out vec2 U; void main(){U=vec2(.5+aP.x*.5*uFlip,1.-aP.z);gl_Position=uVP*vec4(uAt.x+aP.x*8.9*uAt.w,uAt.y,aP.z*4.3*uAt.w-.1,1.);}`,
       `in vec2 U; uniform sampler2D tC; void main(){vec4 c=texture(tC,U);o=vec4(c.rgb,c.a*uFade);if(o.a<.01)discard;}`);
@@ -118,14 +121,14 @@ const CHARMINAR = {
   draw(g, p, cam) {
     const { gl } = g, inside = p > .3 && g.has("inside") && g.has("inside-d") ? 1 : 0;
     gl.depthMask(false); g.use(this.pSky, cam.frame); this.quad(); g.use(this.pStreet, { uFade: 1 }); this.quad(); gl.depthMask(true);
-    // the bazaar, seen from the roof where the photo was taken
-    const f = 1 - ease(.20, .36, p);
-    if (f > 0) { g.use(this.pRelief, { tC: g.tex("bazaar"), tD: g.tex("bazaar-d"), cC: [3.98169, -171.19365, 15], cA: [-.07665, 0, 0], FOCAL: .69, uK: [.00905194, .00557898, 6.334568, .64383562], uFar: [420, .1], uCut: [-1e3, -40, -20, 1], uSoft: 1.8 * ease(.12, .36, p), uLive: 1, uNear: ease(.09, .20, p), uFade: f }); this.grid(); }
-    if (inside) { g.use(this.pRelief, { tC: g.tex("inside"), tD: g.tex("inside-d"), cC: [1.75075, -17.05461, 1.6], cA: [.3466996, -.089426, -.0325516], FOCAL: .6837235, uK: [.0154813, .0227705, 5.53419, .75], uFar: [60, .3], uCut: [-9.9, 0, 0, 0], uSoft: 0, uLive: 0, uNear: 0, uFade: 1 }); this.grid(); }
+    if (inside) { g.use(this.pRelief, { tC: g.tex("inside"), tD: g.tex("inside-d"), cC: [1.75075, -17.05461, 1.6], cA: [.3466996, -.089426, -.0325516], FOCAL: .6837235, uK: [.0154813, .0227705, 5.53419, .75], uFar: [60, .3], uCut: [-9.9, 0, 0, 0], uBox: 0, uSoft: 0, uLive: 0, uNear: 0, uFade: 1 }); this.grid(); }
     g.use(this.pGate, { tGate: g.tex("gate"), gC: GATE_CAM.c, gA: GATE_CAM.a, uIn: inside && 1 + ease(-46, -32, cam.eye[1]), uFade: 1 }); this.gate();
     gl.depthMask(false);
     const near = (y) => ease(3.2, 6, y - cam.eye[1]) * ease(.17, .26, p);
     for (const [x, y, s, fl] of [[-15.5, -17, 1.02, -1], [15.5, -18, 1.02, -1], [0, -13.4, .86, 1]]) { const a = near(y); if (a > 0) { g.use(this.pPeople, { tC: g.tex("people"), uAt: [x, y, 0, s], uFlip: fl, uFade: a }); this.quad(); } }
+    // the bazaar, seen from the roof where the photo was taken. It comes after the gate and its people, so it melts over them
+    const f = 1 - ease(.20, .36, p);
+    if (f > 0) { gl.depthMask(true); g.use(this.pRelief, { tC: g.tex("bazaar"), tD: g.tex("bazaar-d"), cC: [3.98169, -171.19365, 15], cA: [-.07665, 0, 0], FOCAL: .69, uK: [.00905194, .00557898, 6.334568, .64383562], uFar: [420, .1], uCut: [-1e3, -40, -20, 1], uBox: 1, uSoft: 1.8 * ease(.12, .36, p), uLive: 1, uNear: ease(.09, .20, p), uFade: f }); this.grid(); gl.depthMask(false); }
     const b = ease(.14, .3, p) * (1 - ease(.84, .95, p));
     if (b > 0) { gl.blendFunc(gl.ONE, gl.ONE); g.use(this.pLamp, { uPx: g.H, uFade: b }); this.lamps(); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE); }
     gl.depthMask(true);
