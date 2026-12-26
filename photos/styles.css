@@ -86,13 +86,13 @@ h1 i{color:var(--gold-light)}
 .lead a{font-weight:600;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:2px}
 .ways>div>a,.tiles a{display:block;text-decoration:none;scroll-margin-top:90px}
 .ways img,.tiles img{width:100%;height:auto;object-fit:cover;border-radius:6px;transition:filter .25s}
-.ways img{aspect-ratio:3/2}
+.ways img{aspect-ratio:16/9}
 .ways a:hover img,.tiles a:hover img{filter:brightness(1.1)}
 .ways b,.tiles b{display:block;margin-top:18px;font:400 clamp(32px,3.2vw,46px)/1.05 var(--serif)}
 .ways a:hover b,.tiles a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
 .ways span,.tiles span{color:var(--soft);font-size:18px;line-height:1.45}
 .ways a>span,.tiles a>span{display:block;margin-top:6px}
-.ways .nb{color:inherit}
+.ways .nb{color:inherit;font-size:inherit}
 
 /* What we cover: the same picture and words, for all twelve */
 .tiles{padding:clamp(48px,5vw,76px) var(--side) 0;display:grid;gap:clamp(22px,2.4vw,34px)}
@@ -319,7 +319,10 @@ address span{font-weight:400;color:var(--soft)}
   .row .btn,.factory .btn,.paper .btn,.meet .btn,.cover .btn{width:100%}
   .hero.inner{min-height:0}.hero.inner::after{background:linear-gradient(0deg,var(--dark) 42%,rgba(28,16,9,.74) 55%,rgba(28,16,9,0) 76%,rgba(28,16,9,.8))}.hero.inner>img{top:0;height:58%}.hero.inner .hero-text{padding-top:44vh;padding-bottom:40px}.hero.inner h1{font-size:44px}
   .place{top:calc(44vh - 60px);bottom:auto}
-  .ways>div{grid-template-columns:minmax(0,1fr);gap:36px}.ways>div>a:nth-child(n){grid-column:auto}.ways>div>a:nth-child(n) b{font-size:34px;margin-top:14px}.ways a>span{margin-top:4px}
+  /* Four needs two by two, like the covers, then a claim across the full width */
+  .ways{gap:22px;padding-top:40px}.ways>div{grid-template-columns:1fr 1fr;gap:24px 14px}.ways>div>a:nth-child(n){grid-column:auto}.ways>div>a:nth-child(5){grid-column:1/-1}
+  .ways img{aspect-ratio:4/3}.ways>div>a:nth-child(5) img{aspect-ratio:2/1;object-position:50% 45%}
+  .ways>div>a:nth-child(n) b{font-size:25px;margin-top:10px}.ways a>span{font-size:16px;line-height:1.4;margin-top:4px}
   .tiles>div,.tiles.t4>div{grid-template-columns:1fr 1fr;gap:28px 14px}.tiles img{aspect-ratio:1}.tiles.t2 img{aspect-ratio:1}.tiles b{font-size:25px;margin-top:10px}.tiles a>span{font-size:16px;line-height:1.4}
   .journey{height:240vh}.journey[data-scene=buddha]{height:290vh}
   [data-scene=charminar] .stage{background-image:url(images/3d/charminar-first-s.webp)}[data-scene=buddha].near .stage{background-image:url(images/3d/buddha-first-s.webp)}
