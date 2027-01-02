@@ -1,4 +1,4 @@
-:HL["/kadel-drafts/site/_next/static/chunks/2hvqd9mesligj.css","style"]
+:HL["/kadel-drafts/site/_next/static/chunks/257vmknkyxspi.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"-EDmj8cJNb6CE4Tma3bEG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"V32kKl265lBswn9V7tzSI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
